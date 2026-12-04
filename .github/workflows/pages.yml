@@ -1,0 +1,50 @@
+# Deploys the prototype to GitHub Pages until EXPIRES, then replaces it with an "expired" page.
+name: Pages (expires after 10 days)
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+env:
+  EXPIRES: "2026-12-14T23:59:59Z"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build site or expired page
+        run: |
+          mkdir _site
+          if [ "$(date -u +%s)" -ge "$(date -u -d "$EXPIRES" +%s)" ]; then
+            echo "Expired, publishing stub"
+            cat > _site/index.html <<'HTML'
+          <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Link expired</title>
+          <style>html,body{height:100%;margin:0;background:#000;color:#999;font:16px system-ui,sans-serif;display:grid;place-items:center;text-align:center}</style></head>
+          <body><p>This link is no longer available.</p></body></html>
+          HTML
+            cp _site/index.html _site/404.html
+          else
+            cp -r index.html contact.html assets .nojekyll _site/
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -2,7 +2,7 @@
 
 Clickable HTML/CSS/JS prototype of the Norde Apex Pro design test: the homepage and the Contact Us page, desktop 1920 down to mobile 320.
 
-**Live:** see the GitHub Pages link in the repo's About section.
+**Live:** https://kudrinadesign.github.io/norde-apex-pro/ — available until 14 December 2026. After that, the workflow in `.github/workflows/pages.yml` replaces the site with a "link expired" page. To extend it, change `EXPIRES` there.
 
 ## What works
 - **Bundle dropdown** in the buy block: changes the title, price and the mobile "Add to cart for $…" sum; the out-of-stock option has "Notify me". Add to cart increments the cart counter.
