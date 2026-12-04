@@ -18,7 +18,7 @@ if (hero) {
   const slides = $$('.hero__slide', hero), bars = $$('.hero__bar', hero), count = $('[data-hero-count]', hero);
   const pauseBtn = $('[data-pause]', hero);
   const DUR = 6000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0, t = 0, last = performance.now(), paused = reduce, hover = false;
+  let i = 0, t = 0, last = Date.now(), paused = reduce;
   const go = n => {
     i = (n + slides.length) % slides.length; t = 0;
     slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
@@ -30,19 +30,15 @@ if (hero) {
     pauseBtn.setAttribute('aria-label', v ? 'Play slideshow' : 'Pause slideshow');
     $('use', pauseBtn).setAttribute('href', v ? '#i-play' : '#i-pause');
   };
-  const tick = now => {
-    const dt = now - last; last = now;
-    if (!paused && !hover && !document.hidden) {
-      t += dt;
-      $('span', bars[i]).style.width = Math.min(100, t / DUR * 100) + '%';
-      if (t >= DUR) go(i + 1);
-    }
-    requestAnimationFrame(tick);
+  const tick = () => {
+    const now = Date.now(), dt = now - last; last = now;
+    if (paused || document.hidden) return;
+    t += dt;
+    $('span', bars[i]).style.width = Math.min(100, t / DUR * 100) + '%';
+    if (t >= DUR) go(i + 1);
   };
   bars.forEach((b, k) => b.addEventListener('click', () => go(k)));
   pauseBtn.addEventListener('click', () => setPaused(!paused));
-  hero.addEventListener('mouseenter', () => hover = true);
-  hero.addEventListener('mouseleave', () => hover = false);
   let x0 = null;
   hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   hero.addEventListener('touchend', e => {
@@ -51,7 +47,7 @@ if (hero) {
   });
   hero.tabIndex = 0;
   hero.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(i + 1); if (e.key === 'ArrowLeft') go(i - 1); });
-  setPaused(paused); go(0); requestAnimationFrame(tick);
+  setPaused(paused); go(0); setInterval(tick, 50);
 }
 
 /* Bundle dropdown: updates title, price and the CTA sum */
