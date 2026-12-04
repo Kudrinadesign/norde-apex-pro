@@ -40,13 +40,33 @@
 
 <main>
   <!-- 01 Hero -->
-  <section class="hero" aria-label="Apex Pro">
-    <picture>
-      <source media="(max-width: 767px)" srcset="assets/img/hero-sm.webp">
-      <img src="assets/img/hero.webp" width="1920" height="1080" alt="Apex Pro in the dark, glass and LED base glowing blue">
-    </picture>
+  <section class="hero" aria-roledescription="carousel" aria-label="Apex Pro" data-hero>
+    <div class="hero__slides" aria-live="off">
+      <picture class="hero__slide is-active">
+        <source media="(max-width: 767px)" srcset="assets/img/hero-sm.webp">
+        <img src="assets/img/hero.webp" width="1920" height="1080" alt="Apex Pro in the dark, glass and LED base glowing blue">
+      </picture>
+      <picture class="hero__slide">
+        <source media="(max-width: 767px)" srcset="assets/img/powerdock-sm.webp">
+        <img src="assets/img/powerdock.webp" width="1920" height="1165" alt="Apex Pro standing on the Power Dock" loading="lazy">
+      </picture>
+      <picture class="hero__slide">
+        <source media="(max-width: 767px)" srcset="assets/img/interlude-sm.webp">
+        <img src="assets/img/interlude.webp" width="1920" height="960" alt="Apex Pro close-up" loading="lazy">
+      </picture>
+      <picture class="hero__slide">
+        <source media="(max-width: 767px)" srcset="assets/img/box-sm.webp">
+        <img src="assets/img/box.webp" width="1920" height="1080" alt="Everything in the Apex Pro box" loading="lazy">
+      </picture>
+    </div>
     <div class="hero__ui">
-      <div class="progress" aria-hidden="true"><span></span></div>
+      <span class="hero__count" data-hero-count>01 / 04</span>
+      <div class="hero__bars" role="tablist" aria-label="Choose slide">
+        <button class="hero__bar" role="tab" aria-label="Slide 1" aria-selected="true"><span></span></button>
+        <button class="hero__bar" role="tab" aria-label="Slide 2" aria-selected="false"><span></span></button>
+        <button class="hero__bar" role="tab" aria-label="Slide 3" aria-selected="false"><span></span></button>
+        <button class="hero__bar" role="tab" aria-label="Slide 4" aria-selected="false"><span></span></button>
+      </div>
       <button class="hero__pause" aria-label="Pause slideshow" data-pause><svg><use href="#i-pause"/></svg></button>
     </div>
   </section>
@@ -89,6 +109,11 @@
       <img src="assets/img/elevate1.webp" width="590" height="800" alt="Apex Pro in profile" loading="lazy">
       <img src="assets/img/elevate2.webp" width="760" height="800" alt="Man taking a hit from Apex Pro" loading="lazy">
       <img src="assets/img/elevate3.webp" width="470" height="800" alt="Glass and metal finish, Norde mark glowing green" loading="lazy">
+      <img src="assets/img/elevate4.webp" width="590" height="800" alt="Apex Pro on the Power Dock, red Ready Mode light" loading="lazy">
+      <img src="assets/img/elevate5.webp" width="760" height="800" alt="Apex Pro on the Power Dock from above" loading="lazy">
+      <img src="assets/img/elevate6.webp" width="470" height="800" alt="Apex Pro with rainbow LED" loading="lazy">
+      <img src="assets/img/elevate7.webp" width="590" height="800" alt="Charging a phone from the Power Dock" loading="lazy">
+      <img src="assets/img/elevate8.webp" width="760" height="800" alt="Apex Pro and Apex chamber size comparison" loading="lazy">
     </div>
   </section>
 
@@ -172,9 +197,11 @@
       <img src="assets/img/powerdock.webp" width="1920" height="1165" alt="Apex Pro standing on the Power Dock" loading="lazy">
     </picture>
     <div class="dock__copy">
+      <div class="dock__text">
       <h2 class="h2">The Apex Pro Power Dock</h2>
       <p>The Power Dock is a wireless charger that provides a secure home-base for your Apex Pro. It also acts a portable power bank that can charge your Apex or any other USB electronic devices on-the-go.</p>
       <p>It also features Ready Mode when paired with the app.</p>
+      </div>
       <a class="btn btn--outline" href="#specs">Learn more</a>
     </div>
   </section>

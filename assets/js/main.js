@@ -12,17 +12,46 @@ if (drawer) {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
 }
 
-/* Hero progress + pause */
-const pauseBtn = $('[data-pause]');
-if (pauseBtn) {
-  const bar = $('.progress span');
-  let paused = false, p = 16;
-  setInterval(() => { if (!paused) { p = p >= 100 ? 0 : p + 0.5; bar.style.width = p + '%'; } }, 60);
-  pauseBtn.addEventListener('click', () => {
-    paused = !paused;
-    pauseBtn.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
-    $('use', pauseBtn).setAttribute('href', paused ? '#i-play' : '#i-pause');
+/* Hero carousel: crossfade, per-slide progress, pause, swipe, keys */
+const hero = $('[data-hero]');
+if (hero) {
+  const slides = $$('.hero__slide', hero), bars = $$('.hero__bar', hero), count = $('[data-hero-count]', hero);
+  const pauseBtn = $('[data-pause]', hero);
+  const DUR = 6000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, t = 0, last = performance.now(), paused = reduce, hover = false;
+  const go = n => {
+    i = (n + slides.length) % slides.length; t = 0;
+    slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
+    bars.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.classList.toggle('is-done', k < i); $('span', b).style.width = k < i ? '100%' : '0%'; });
+    count.textContent = `0${i + 1} / 0${slides.length}`;
+  };
+  const setPaused = v => {
+    paused = v;
+    pauseBtn.setAttribute('aria-label', v ? 'Play slideshow' : 'Pause slideshow');
+    $('use', pauseBtn).setAttribute('href', v ? '#i-play' : '#i-pause');
+  };
+  const tick = now => {
+    const dt = now - last; last = now;
+    if (!paused && !hover && !document.hidden) {
+      t += dt;
+      $('span', bars[i]).style.width = Math.min(100, t / DUR * 100) + '%';
+      if (t >= DUR) go(i + 1);
+    }
+    requestAnimationFrame(tick);
+  };
+  bars.forEach((b, k) => b.addEventListener('click', () => go(k)));
+  pauseBtn.addEventListener('click', () => setPaused(!paused));
+  hero.addEventListener('mouseenter', () => hover = true);
+  hero.addEventListener('mouseleave', () => hover = false);
+  let x0 = null;
+  hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  hero.addEventListener('touchend', e => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
   });
+  hero.tabIndex = 0;
+  hero.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(i + 1); if (e.key === 'ArrowLeft') go(i - 1); });
+  setPaused(paused); go(0); requestAnimationFrame(tick);
 }
 
 /* Bundle dropdown: updates title, price and the CTA sum */
@@ -55,11 +84,17 @@ if (dd) {
   setCta(); addEventListener('resize', setCta);
 }
 
-/* Horizontal tracks (Elevate) */
+/* Horizontal tracks (Elevate): step one photo at a time, wrap at the ends */
 $$('[data-track-next], [data-track-prev]').forEach(b => b.addEventListener('click', () => {
   const t = document.getElementById(b.dataset.trackNext || b.dataset.trackPrev);
   const dir = b.dataset.trackNext ? 1 : -1;
-  t.scrollBy({ left: dir * t.clientWidth * 0.6, behavior: 'smooth' });
+  const pad = parseFloat(getComputedStyle(t).paddingLeft) || 0;
+  const offs = [...t.children].map(c => c.offsetLeft - t.offsetLeft - pad);
+  const max = t.scrollWidth - t.clientWidth, cur = t.scrollLeft;
+  let target;
+  if (dir > 0) target = cur >= max - 4 ? 0 : (offs.find(o => o > cur + 4) ?? max);
+  else target = cur <= 4 ? max : ([...offs].reverse().find(o => o < cur - 4) ?? 0);
+  t.scrollTo({ left: Math.min(target, max), behavior: 'smooth' });
 }));
 
 /* Tech slider: accordion + arrows keep image and counter in sync */
