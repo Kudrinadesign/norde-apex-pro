@@ -102,20 +102,19 @@ ul { padding: 0; list-style: none; }
 .drawer .search-field { width: 100%; }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; height: min(100vh, 1080px); min-height: 560px; background: #000; overflow: hidden; }
+.hero { position: relative; aspect-ratio: 16 / 9; max-height: 1080px; width: 100%; background: #000; overflow: hidden; }
 .hero__slides, .hero__slide { position: absolute; inset: 0; }
 .hero__slide { opacity: 0; transition: opacity 1.2s var(--ease); }
 .hero__slide.is-active { opacity: 1; }
-.hero__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; transform: scale(1.06); transition: transform 7s linear; }
+.hero__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.06); transition: transform 7s linear; }
 .hero__slide.is-active img { transform: scale(1); }
 .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 220px; background: linear-gradient(transparent, rgba(0,0,0,.55)); pointer-events: none; }
 .hero__ui { z-index: 2; }
-.hero__count { font-size: 13px; letter-spacing: .12em; min-width: 64px; }
-.hero__bars { flex: 1; display: flex; gap: 8px; }
-.hero__bar { flex: 1; height: 20px; display: flex; align-items: center; }
-.hero__bar span { display: block; height: 1px; width: 0; background: #fff; }
-.hero__bar { background: linear-gradient(rgba(255,255,255,.3), rgba(255,255,255,.3)) center / 100% 1px no-repeat; }
-.hero__ui { position: absolute; left: var(--m); right: var(--m); bottom: 64px; display: flex; align-items: center; gap: 48px; }
+.progress { flex: 1; height: 16px; position: relative; cursor: pointer; }
+.progress::before, .progress span { content: ""; position: absolute; left: 0; top: 50%; height: 3px; transform: translateY(-50%); }
+.progress::before { right: 0; background: rgba(255,255,255,.3); }
+.progress span { width: 0; background: #fff; transition: width .05s linear; }
+.hero__ui { position: absolute; left: var(--m); right: var(--m); bottom: calc(6.7% - 8px); display: flex; align-items: center; gap: 100px; }
 .hero__pause { width: 24px; height: 24px; display: grid; place-items: center; }
 .hero__pause svg { width: 24px; height: 24px; }
 
@@ -178,7 +177,7 @@ ul { padding: 0; list-style: none; }
 .feature svg { grid-column: 12; justify-self: end; width: 48px; height: 48px; }
 
 /* ---------- Split 50/50 ---------- */
-.split { display: grid; grid-template-columns: 1fr 1fr; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .split > img, .split > picture img, .split .media { width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
 .split--wide > img { aspect-ratio: auto; }
 
@@ -309,7 +308,7 @@ ul { padding: 0; list-style: none; }
 .topic strong { display: block; font-weight: 400; font-size: clamp(20px, 1.6vw, 30px); line-height: 1.2; }
 .topic span { display: block; margin-top: 6px; color: var(--text-2); font-size: 16px; }
 
-.c-split { display: grid; grid-template-columns: 1fr 1fr; }
+.c-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .c-col { padding: 140px 120px 140px 140px; }
 .c-col--right { padding: 140px 140px 140px 120px; }
 .c-col--black { background: #000; }
@@ -422,7 +421,7 @@ ul { padding: 0; list-style: none; }
   :root { --m: 32px; --header-h: 80px; }
   .search-field { width: 180px; }
   .buy { grid-template-columns: 1fr 1fr; row-gap: 40px; }
-  .buy__controls { grid-template-columns: 1fr 1fr; justify-self: stretch; }
+  .buy__controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-self: stretch; }
   .buy__controls .btn { width: 100%; }
   .buy__title { grid-column: 1; }
   .buy__controls { grid-column: 2; grid-row: 1; }
@@ -444,10 +443,8 @@ ul { padding: 0; list-style: none; }
   .nav-right .search-field { display: none; }
   .cart svg { width: 24px; height: 24px; }
 
-  .hero { height: 300px; min-height: 0; }
+  .hero { aspect-ratio: auto; height: 300px; }
   .hero__slides { top: 52px; }
-  .hero__count { display: none; }
-  .hero__bars { gap: 4px; }
   .hero__ui { bottom: 22px; gap: 28px; }
 
   /* Buy block: title → price → bundle → CTA → perks → description */

@@ -12,32 +12,30 @@ if (drawer) {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
 }
 
-/* Hero carousel: crossfade, per-slide progress, pause, swipe, keys */
+/* Hero carousel: crossfade; one continuous progress line as in Figma */
 const hero = $('[data-hero]');
 if (hero) {
-  const slides = $$('.hero__slide', hero), bars = $$('.hero__bar', hero), count = $('[data-hero-count]', hero);
-  const pauseBtn = $('[data-pause]', hero);
+  const slides = $$('.hero__slide', hero), prog = $('[data-hero-progress]', hero), fill = $('span', prog);
+  const pauseBtn = $('[data-pause]', hero), n = slides.length;
   const DUR = 6000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let i = 0, t = 0, last = Date.now(), paused = reduce;
-  const go = n => {
-    i = (n + slides.length) % slides.length; t = 0;
-    slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
-    bars.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.classList.toggle('is-done', k < i); $('span', b).style.width = k < i ? '100%' : '0%'; });
-    count.textContent = `0${i + 1} / 0${slides.length}`;
+  const draw = () => { fill.style.width = ((i + Math.min(t, DUR) / DUR) / n * 100) + '%'; };
+  const go = k => {
+    i = (k + n) % n; t = 0;
+    slides.forEach((s, j) => s.classList.toggle('is-active', j === i));
+    prog.setAttribute('aria-valuenow', String(i + 1)); draw();
   };
   const setPaused = v => {
     paused = v;
     pauseBtn.setAttribute('aria-label', v ? 'Play slideshow' : 'Pause slideshow');
     $('use', pauseBtn).setAttribute('href', v ? '#i-play' : '#i-pause');
   };
-  const tick = () => {
+  setInterval(() => {
     const now = Date.now(), dt = now - last; last = now;
     if (paused || document.hidden) return;
-    t += dt;
-    $('span', bars[i]).style.width = Math.min(100, t / DUR * 100) + '%';
-    if (t >= DUR) go(i + 1);
-  };
-  bars.forEach((b, k) => b.addEventListener('click', () => go(k)));
+    t += dt; if (t >= DUR) go(i + 1); else draw();
+  }, 50);
+  prog.addEventListener('click', e => { const r = prog.getBoundingClientRect(); go(Math.floor((e.clientX - r.left) / r.width * n)); });
   pauseBtn.addEventListener('click', () => setPaused(!paused));
   let x0 = null;
   hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
@@ -47,7 +45,7 @@ if (hero) {
   });
   hero.tabIndex = 0;
   hero.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(i + 1); if (e.key === 'ArrowLeft') go(i - 1); });
-  setPaused(paused); go(0); setInterval(tick, 50);
+  setPaused(paused); go(0);
 }
 
 /* Bundle dropdown: updates title, price and the CTA sum */
