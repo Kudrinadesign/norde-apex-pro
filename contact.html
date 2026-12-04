@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us — Norde</title>
+  <meta name="description" content="Warranty and parts, where to buy Apex Pro, and wholesale contacts.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<script src="assets/js/sprite.js"></script>
+
+<header class="site-header site-header--solid">
+  <button class="menu-btn" aria-label="Open menu" data-drawer-open><svg><use href="#i-menu"/></svg></button>
+  <a class="logo" href="index.html" aria-label="Norde home"><svg><use href="#i-mark"/></svg><span>NORDE</span></a>
+  <div class="nav-right">
+    <label class="search-field"><svg><use href="#i-search"/></svg><span class="sr-only">Search</span><input type="search" placeholder="Search"></label>
+    <a class="cart" href="index.html#buy" aria-label="Cart, 0 items"><svg><use href="#i-bag"/></svg><span>0</span></a>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__top">
+    <a class="logo" href="index.html"><svg><use href="#i-mark"/></svg><span>NORDE</span></a>
+    <button class="menu-btn" aria-label="Close menu" data-drawer-close><svg width="24" height="24"><use href="#i-close"/></svg></button>
+  </div>
+  <label class="search-field"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search"></label>
+  <nav>
+    <a href="index.html">Apex Pro</a>
+    <a href="#warranty">Warranty</a>
+    <a href="#where-to-buy">Where to buy</a>
+    <a href="#wholesale">Wholesale</a>
+  </nav>
+</div>
+
+<main>
+  <section class="c-hero">
+    <picture>
+      <source media="(max-width: 767px)" srcset="assets/img/contact_hero-sm.webp">
+      <img class="c-hero__bg" src="assets/img/contact_hero.webp" width="1920" height="520" alt="">
+    </picture>
+    <div class="c-hero__inner">
+      <h1 class="display">Contact us</h1>
+      <p>Questions about your Apex Pro, where to try it or how to stock it. Choose a topic and we’ll take it from there.</p>
+      <nav class="topics" aria-label="Topics">
+        <a class="topic" href="#warranty"><strong>Warranty and replacement parts</strong><span>Repairs, claims, glass, chambers and caps</span></a>
+        <a class="topic" href="#where-to-buy"><strong>Where to buy</strong><span>Official stores in 30+ countries and partner shops</span></a>
+        <a class="topic" href="#wholesale"><strong>Wholesale</strong><span>A separate contact for stores and distributors</span></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Warranty & parts -->
+  <section class="c-split" id="warranty" aria-labelledby="h-warranty">
+    <div class="c-col c-col--black">
+      <h2 class="h2" id="h-warranty">Warranty &amp; parts</h2>
+      <p class="lead">Every Apex Pro comes with a one-year warranty, and Apex Protection adds one more year. Send your order and serial number and we’ll usually sort it out in a single reply.</p>
+      <div class="chat-row">
+        <a class="btn btn--outline" href="#request"><svg><use href="#i-chat"/></svg>Chat with support</a>
+        <span class="online">Online now · average first reply under 3 minutes</span>
+      </div>
+      <ul class="channels">
+        <li>Live chat in 9 languages, Mon to Sat, 8:00 to 22:00 CET</li>
+        <li><a href="mailto:support@norde.com">support@norde.com</a>, reply within 24 hours</li>
+        <li>EU <a href="tel:+493055570100">+49 30 5557 0100</a> · US <a href="tel:+18885550142">+1 (888) 555 0142</a>, local numbers for 30+ countries at norde.com/support</li>
+      </ul>
+      <div class="before">
+        <h3>Before you write</h3>
+        <a href="#">Check your warranty status</a>
+        <a href="#">Order replacement parts</a>
+        <a href="#">Troubleshooting guide</a>
+        <a href="#">Warranty policy</a>
+      </div>
+      <p class="hint">The serial number is printed on the bottom of the base. A photo or short video of the issue usually saves a round of emails.</p>
+    </div>
+
+    <div class="c-col c-col--right c-col--raised" id="request">
+      <h3 class="form-title">Send a request</h3>
+      <form class="form" data-request novalidate>
+        <div class="summary" tabindex="-1" role="alert">
+          <strong>Check 2 fields before sending</strong>
+          <p>Everything else you typed is saved. Select a field to jump to it.</p>
+          <div data-summary-list></div>
+        </div>
+        <div class="select full">
+          <label for="f-topic">Topic</label>
+          <select id="f-topic" name="topic">
+            <option>Warranty claim</option>
+            <option>Replacement parts</option>
+            <option>Order and delivery</option>
+            <option>App and connectivity</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" placeholder="Your name" autocomplete="name"><span class="err"></span></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="you@mail.com" autocomplete="email"><span class="err"></span></div>
+        <div class="field"><label for="f-order">Order number</label><input id="f-order" name="order" placeholder="e.g. NRD-482915"><span class="err"></span></div>
+        <div class="field"><label for="f-serial">Serial number</label><input id="f-serial" name="serial" placeholder="On the bottom of the base" maxlength="13"><span class="err"></span></div>
+        <div class="field full"><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="What happened and when it started"></textarea><span class="err"></span></div>
+        <div class="form-actions">
+          <label class="attach"><input type="file" accept="image/*,video/*" data-attach><span data-attach-label>Attach a photo or video</span></label>
+          <button class="btn btn--filled" type="submit">Send request</button>
+        </div>
+      </form>
+      <div class="success" tabindex="-1" role="status">
+        <h3 class="h3">Request sent</h3>
+        <p class="lead">Thanks, <span data-success-name>Alex</span>. Your ticket number is <span data-ticket>NRD-T-20481</span>, a copy is in your inbox.</p>
+        <ol>
+          <li>A specialist reads your request, usually within a few hours</li>
+          <li>If the device needs to come in, we email a prepaid label</li>
+          <li>Parts ship or a replacement is sent within 3 business days</li>
+        </ol>
+        <button class="btn btn--outline" data-new-request>Send another request</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where to buy -->
+  <section class="c-split" id="where-to-buy" aria-labelledby="h-buy">
+    <div class="c-col c-col--raised">
+      <h2 class="h2" id="h-buy">Where to buy</h2>
+      <p class="lead">Apex Pro is sold in 30+ countries through our own stores and partner shops. Buy from official sellers to keep the warranty valid.</p>
+
+      <div class="buy-online">
+        <h3>Buy online</h3>
+        <div class="select">
+          <label for="f-ship">Ship to</label>
+          <select id="f-ship">
+            <option>Germany, norde.com/de, €429</option>
+            <option>United States, norde.com, $399.99</option>
+            <option>United Kingdom, norde.com/uk, £379</option>
+            <option>France, norde.com/fr, €429</option>
+            <option>Canada, norde.com/ca, CA$549</option>
+          </select>
+        </div>
+        <a class="btn btn--filled" href="index.html#buy">Go to store</a>
+      </div>
+
+      <div class="in-store">
+        <h3>See it in a store</h3>
+        <p>Stores marked with a demo let you try Apex Pro before buying.</p>
+        <div class="field"><label for="f-city">City or postcode</label><input id="f-city" value="Berlin" data-store-q></div>
+        <label class="check"><input type="checkbox" data-store-demo>Only stores with a demo</label>
+        <ul class="stores" data-stores>
+          <li data-id="1" data-demo="1"><div><strong>Nordlicht Vape Lounge</strong><p class="addr">Torstraße 112, Mitte · 1.2 km</p><p class="status">Demo in store · open until 22:00</p></div><a href="#">Directions</a></li>
+          <li data-id="2" data-demo="0"><div><strong>Cloud Supply Berlin</strong><p class="addr">Warschauer Str. 34, Friedrichshain · 3.8 km</p><p class="status">Open until 20:00</p></div><a href="#">Directions</a></li>
+          <li data-id="3" data-demo="0"><div><strong>Green Leaf Store</strong><p class="addr">Karl-Marx-Str. 60, Neukölln · 5.1 km</p><p class="status">Closed, opens at 10:00</p></div><a href="#">Directions</a></li>
+          <li data-id="4" data-demo="1"><div><strong>Headquarter Kreuzberg</strong><p class="addr">Oranienstraße 18 · 5.6 km</p><p class="status">Demo in store · open until 21:00</p></div><a href="#">Directions</a></li>
+        </ul>
+        <p class="empty">No stores found. Try a postcode, or <a href="#" style="text-decoration:underline">buy online</a>.</p>
+        <a class="show-all" href="#" data-show-all>Show all 12 stores</a><a class="open-map" href="#">Open map</a>
+      </div>
+    </div>
+
+    <div class="map" aria-label="Map of Berlin stores (illustration)">
+      <div class="map__layer">
+        <svg class="roads" viewBox="0 0 960 1533" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="790" cy="400" r="140" fill="#1c1c1c"/>
+          <g stroke="#333" stroke-width="3" fill="none">
+            <path d="M0 380 L960 420"/><path d="M0 440 L960 380"/><path d="M640 0 L0 790"/>
+            <path d="M80 1030 L120 1533"/><path d="M0 1180 L960 1150"/>
+          </g>
+          <g stroke="#3d3d3d" fill="none" stroke-linecap="round">
+            <path d="M470 0 C440 300 520 700 500 1000 C490 1200 470 1400 470 1533" stroke-width="10"/>
+            <path d="M0 1050 C300 1020 600 1110 960 1220" stroke-width="18"/>
+            <path d="M0 1440 C200 1500 400 1520 690 1480" stroke-width="18"/>
+          </g>
+        </svg>
+        <span class="area" style="left:42%;top:21%">Prenzlauer Berg</span>
+        <span class="area" style="left:85%;top:26%">Volkspark</span>
+        <span class="area" style="left:34%;top:46%">Mitte</span>
+        <span class="area" style="left:66%;top:60%">Friedrichshain</span>
+        <span class="area" style="left:26%;top:69%">Kreuzberg</span>
+        <span class="area" style="left:58%;top:87%">Neukölln</span>
+        <span class="pin pin--active" data-store="1" style="left:49%;top:68%"><svg><use href="#i-pin"/></svg><span class="pin__tip"><strong>Nordlicht Vape Lounge</strong><small>Apex Pro on display · 1.2 km</small></span></span>
+        <span class="pin" data-store="2" style="left:68%;top:52%"><svg><use href="#i-pin"/></svg></span>
+        <span class="pin" data-store="3" style="left:89%;top:80%"><svg><use href="#i-pin"/></svg></span>
+        <span class="pin" data-store="4" style="left:22%;top:80%"><svg><use href="#i-pin"/></svg></span>
+      </div>
+      <button class="map__loc">Use my location</button>
+      <div class="map__zoom"><button aria-label="Zoom in" data-zoom="1">+</button><button aria-label="Zoom out" data-zoom="-1">−</button></div>
+    </div>
+  </section>
+
+  <!-- Wholesale -->
+  <section class="c-split wholesale" id="wholesale" aria-labelledby="h-wholesale">
+    <img src="assets/img/contact_wholesale.webp" width="960" height="852" alt="Apex Pro on the Power Dock" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+    <div class="c-col c-col--right c-col--black">
+      <h2 class="h2" id="h-wholesale">Wholesale</h2>
+      <p class="lead">Stores, lounges and distributors have their own team, so partner questions never wait in the customer support queue.</p>
+      <ul class="benefits">
+        <li>Tiered wholesale pricing from the first order</li>
+        <li>Demo units and a counter stand</li>
+        <li>Staff training and a sales kit</li>
+        <li>Photos, video and POS materials</li>
+      </ul>
+      <div class="partner-cta"><a class="btn btn--filled" href="mailto:partners@norde.com?subject=Partner%20application">Apply to become a partner</a></div>
+      <div class="already">
+        <small>Already a partner?</small>
+        <a href="mailto:partners@norde.com">partners@norde.com</a> · <a href="tel:+493055570190">+49 30 5557 0190</a>
+        <p class="status">Reply within 2 business days</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="others" aria-label="Other contacts">
+    <div><h3>PRESS</h3><a href="mailto:press@norde.com">press@norde.com</a></div>
+    <div><h3>CAREERS</h3><a href="mailto:careers@norde.com">careers@norde.com</a></div>
+    <div><h3>HEAD OFFICE</h3><p>Norde Technologies GmbH<br>Rosenthaler Str. 40, 10178 Berlin</p></div>
+    <div><h3>FOLLOW</h3><p><a href="#">Instagram</a> · <a href="#">YouTube</a> · <a href="#">LinkedIn</a></p></div>
+  </section>
+</main>
+
+<footer class="site-footer site-footer--contact">
+  <div class="site-footer__line">
+    <a class="logo" href="index.html"><svg><use href="#i-mark"/></svg><span>NORDE</span></a>
+    <div class="footer-grid">
+      <nav class="footer-links fl-1"><a href="#">About</a><a href="#">Awards</a><a href="contact.html">Contact Us</a><a href="#">News</a><a href="#wholesale">Wholesale</a><a href="#">Military Discount</a></nav>
+      <nav class="footer-links fl-2"><a href="#where-to-buy">Store Locator</a><a href="#">Gift Cards</a><a href="#">Returns</a><a href="#">Careers</a><a href="#">Privacy Policy</a><a href="#">Patents</a></nav>
+      <nav class="footer-links fl-3"><a href="#">Facebook</a><a href="#">Twitter</a><a href="#">Instagram</a><a href="#">Linkedin</a></nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="copy">©2020 All Rights Reserved. Norde®<br>is a registered trademark.</p>
+      <div class="legal"><a href="#">Terms &amp; Conditions</a><a href="#warranty">Warranty Policy</a></div>
+      <div class="subscribe"><h3>Stay up to date</h3><form data-subscribe><input type="email" placeholder="Enter your email" aria-label="Email" required><button aria-label="Subscribe"><svg><use href="#i-arrow"/></svg></button></form></div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

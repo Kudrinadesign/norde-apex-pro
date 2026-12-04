@@ -1,0 +1,24 @@
+// Icon sprite shared by both pages (exported from the Figma file as SVG).
+document.body.insertAdjacentHTML('afterbegin', `
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-mark" viewBox="0 0 16 16" fill="none"><path d="M15.25 8A7.25 7.25 0 1 1 .75 8a7.25 7.25 0 0 1 14.5 0Z" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2.75" fill="currentColor"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none"><path d="M2 7h20M2 12h20M2 17h20" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 28 28" fill="none"><path d="M19.54 12.25a7.29 7.29 0 1 1-14.58 0 7.29 7.29 0 0 1 14.58 0Z" stroke="currentColor" stroke-width="1.5"/><path d="M17.79 17.79l5.54 5.54" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 28 28" fill="none"><path d="M6.7 10.2h14.6l-1 12.67a1.75 1.75 0 0 1-1.75 1.61h-9.1a1.75 1.75 0 0 1-1.75-1.61L6.7 10.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.5 10.2V8.17a3.5 3.5 0 0 1 7 0v2.03" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 16 16" fill="none"><path d="M3 5.5l5 5 5-5" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16" fill="none"><path d="M5.5 2v12M10.5 2v12" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16" fill="none"><path d="M4.5 2.5l9 5.5-9 5.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24" fill="none"><path d="M15 4l-8 8 8 8" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24" fill="none"><path d="M9 4l8 8-8 8" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none"><path d="M3 12h17M14 6l6 6-6 6" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4V5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-bluetooth" viewBox="0 0 48 48" fill="none"><path d="M16 5.75h16a3 3 0 0 1 3 3v30.5a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3V8.75a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="2"/><path d="M21.5 37.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19.5 15.5l9 9L24 29V11l4.5 4.5-9 9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-charging" viewBox="0 0 48 48" fill="none"><path d="M26 8l-6.5 12h5L22 30l6.5-12h-5L26 8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 12a10 10 0 0 0 0 16M33 12a10 10 0 0 1 0 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12.5 35.75h23a2.75 2.75 0 0 1 0 5.5h-23a2.75 2.75 0 0 1 0-5.5Z" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-temp" viewBox="0 0 48 48" fill="none"><path d="M20 29.6V10a4 4 0 0 1 8 0v19.6a7.17 7.17 0 1 1-8 0Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M24 19v14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="35" r="2.25" fill="currentColor"/><path d="M32 11h4M32 16h4M32 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24" fill="none"><path d="M2 12.5h5.5l2 4 3.5-10 2.5 6H22" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24" fill="none"><path d="M18.5 9.5A7 7 0 0 0 5.6 9M5.5 14.5A7 7 0 0 0 18.4 15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M18.8 5.5v4h-4M5.2 18.5v-4h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-disco" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="1.3"/><path d="M12 2v3M12 5c-1.5 1.5-1.9 5-1.9 8s.4 6.5 1.9 8c1.5-1.5 1.9-5 1.9-8s-.4-6.5-1.9-8ZM4 13h16M5.2 9h13.6M5.2 17h13.6" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-stealth" viewBox="0 0 24 24" fill="none"><path d="M2.5 12C4.5 8.5 8 6.5 12 6.5s7.5 2 9.5 5.5c-2 3.5-5.5 5.5-9.5 5.5S4.5 15.5 2.5 12Z" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M5 4l14 16" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" fill="#111" stroke="#fff" stroke-width="1.3"/><circle cx="11" cy="11" r="4" fill="#fff"/></symbol>
+</svg>`);

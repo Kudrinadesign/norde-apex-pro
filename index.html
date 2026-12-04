@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apex Pro — Norde</title>
+  <meta name="description" content="Norde Apex Pro homepage prototype: design test, desktop 1920 and mobile 320.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/hero.webp">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<script src="assets/js/sprite.js"></script>
+
+<header class="site-header">
+  <button class="menu-btn" aria-label="Open menu" data-drawer-open><svg><use href="#i-menu"/></svg></button>
+  <a class="logo" href="index.html" aria-label="Norde home"><svg><use href="#i-mark"/></svg><span>NORDE</span></a>
+  <div class="nav-right">
+    <label class="search-field"><svg><use href="#i-search"/></svg><span class="sr-only">Search</span><input type="search" placeholder="Search"></label>
+    <a class="cart" href="#buy" aria-label="Cart, 0 items"><svg><use href="#i-bag"/></svg><span data-cart-count>0</span></a>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__top">
+    <a class="logo" href="index.html"><svg><use href="#i-mark"/></svg><span>NORDE</span></a>
+    <button class="menu-btn" aria-label="Close menu" data-drawer-close><svg width="24" height="24"><use href="#i-close"/></svg></button>
+  </div>
+  <label class="search-field"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search"></label>
+  <nav>
+    <a href="#buy">Apex Pro</a>
+    <a href="#dock">Power Dock</a>
+    <a href="#specs">Specs</a>
+    <a href="contact.html">Contact us</a>
+  </nav>
+</div>
+
+<main>
+  <!-- 01 Hero -->
+  <section class="hero" aria-label="Apex Pro">
+    <picture>
+      <source media="(max-width: 767px)" srcset="assets/img/hero-sm.webp">
+      <img src="assets/img/hero.webp" width="1920" height="1080" alt="Apex Pro in the dark, glass and LED base glowing blue">
+    </picture>
+    <div class="hero__ui">
+      <div class="progress" aria-hidden="true"><span></span></div>
+      <button class="hero__pause" aria-label="Pause slideshow" data-pause><svg><use href="#i-pause"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 02 Buy block -->
+  <section class="buy" id="buy" aria-label="Buy Apex Pro">
+    <div class="buy__title">
+      <h1 data-title>The Apex Pro</h1>
+      <p class="buy__price" data-price>$399.99</p>
+    </div>
+    <div class="buy__desc">
+      <p>The Apex Pro represents a new standard for concentrate consumption technology.</p>
+      <p>For the beginner, it’s the most efficient and seamless way to experience the magic of concentrates. For the connoisseur, it offers the highest level of customization and control to dial in the exact experience you’re looking for.</p>
+      <p class="foot">*See compatible devices for the app experience<br>**The iOS app experience requires an internet connection</p>
+    </div>
+    <div class="buy__controls">
+      <div class="dropdown" data-dropdown>
+        <button class="dropdown__field" aria-haspopup="listbox" aria-expanded="false">
+          <span><span class="label">Bundle</span><span class="dropdown__value" data-value>Device only</span></span>
+          <svg class="dropdown__chev"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="dropdown__list" role="listbox" aria-label="Bundle">
+          <button class="option" role="option" aria-selected="true" data-name="Device only" data-title="The Apex Pro" data-price="399.99"><span><strong>Device only</strong><small>$399.99</small></span></button>
+          <button class="option" role="option" aria-selected="false" data-name="Device + Power Dock" data-title="The Apex Pro + Power Dock" data-price="499.99"><span><strong>Device + Power Dock</strong><small>$499.99</small></span></button>
+          <div class="option" role="option" aria-disabled="true"><span><strong>Device + Travel case</strong><small>Out of stock</small></span><a class="notify" href="#" data-notify>Notify me</a></div>
+        </div>
+      </div>
+      <button class="btn btn--filled" data-add>Add to cart</button>
+      <p class="perks">Free delivery<br>Apex Protection (1 year)</p>
+    </div>
+  </section>
+
+  <!-- 03 Elevate everyone -->
+  <section class="elevate" aria-label="Elevate everyone">
+    <div class="elevate__head">
+      <div class="section-head"><span class="section-label">Elevate everyone</span><p>Explore every aspect of the new Apex Pro – its elongated form, and high quality finishes like you’d expect.</p></div>
+      <div class="arrows"><button aria-label="Previous" data-track-prev="elevate"><svg><use href="#i-left"/></svg></button><button aria-label="Next" data-track-next="elevate"><svg><use href="#i-right"/></svg></button></div>
+    </div>
+    <div class="track" id="elevate">
+      <img src="assets/img/elevate1.webp" width="590" height="800" alt="Apex Pro in profile" loading="lazy">
+      <img src="assets/img/elevate2.webp" width="760" height="800" alt="Man taking a hit from Apex Pro" loading="lazy">
+      <img src="assets/img/elevate3.webp" width="470" height="800" alt="Glass and metal finish, Norde mark glowing green" loading="lazy">
+    </div>
+  </section>
+
+  <!-- 04 Luxury and necessity -->
+  <section class="luxury corners" aria-label="Luxury and necessity">
+    <i class="c-bl"></i><i class="c-br"></i>
+    <span class="section-label">Luxury and necessity</span>
+    <div class="feature"><span class="feature__num">01</span><h3>Bluetooth App Capability</h3><p>The Apex Pro app experience provides a new level of control over each aspect of your device.</p><svg aria-hidden="true"><use href="#i-bluetooth"/></svg></div>
+    <div class="feature"><span class="feature__num">02</span><h3>Wireless Charging</h3><p>Always return to a fully charged Apex with the Power Dock wireless charger.</p><svg aria-hidden="true"><use href="#i-charging"/></svg></div>
+    <div class="feature"><span class="feature__num">03</span><h3>Real-time Temp. Control</h3><p>No matter how much you load or how hard you inhale the experience stays the same.</p><svg aria-hidden="true"><use href="#i-temp"/></svg></div>
+  </section>
+
+  <!-- 05 Diptych -->
+  <section class="split" aria-label="Apex Pro in use">
+    <img src="assets/img/diptychL.webp" width="959" height="960" alt="Woman exhaling vapour over Apex Pro" loading="lazy">
+    <img src="assets/img/diptychR.webp" width="960" height="960" alt="Apex Pro on the Power Dock, red Ready Mode light" loading="lazy">
+  </section>
+
+  <!-- 06 Tech slider -->
+  <section class="split" aria-label="Tech slider" data-tech>
+    <div class="tech__panel">
+      <span class="section-label">Tech slider</span>
+      <div class="acc">
+        <div class="acc__item is-open"><button class="acc__btn" aria-expanded="true">Always dialed<span class="plus"></span></button><div class="acc__panel">The Apex Pro chamber is the engine for the entire device. A unique sensor embedded inside of the chamber communicates with your Apex Pro, keeping your temperature exactly where it needs to be – regardless of how hard you inhale or how much oil you put in.</div></div>
+        <div class="acc__item"><button class="acc__btn" aria-expanded="false">A new perspective<span class="plus"></span></button><div class="acc__panel">The Power Dock turns Apex Pro into a centrepiece: wireless charging, Ready Mode lighting and a secure home-base on the table.</div></div>
+        <div class="acc__item"><button class="acc__btn" aria-expanded="false">High capacity<span class="plus"></span></button><div class="acc__panel">A larger sealed ceramic chamber holds more and heats evenly, so a full load tastes the same from the first draw to the last.</div></div>
+      </div>
+      <div class="tech__nav">
+        <div class="arrows"><button aria-label="Previous" data-tech-prev><svg><use href="#i-left"/></svg></button><button aria-label="Next" data-tech-next><svg><use href="#i-right"/></svg></button></div>
+        <span class="count" data-tech-count>1 / 3</span>
+      </div>
+    </div>
+    <div class="tech__media">
+      <img class="is-active" src="assets/img/tech1.webp" width="960" height="959" alt="Chamber with embedded sensor" loading="lazy">
+      <img src="assets/img/tech2.webp" width="960" height="959" alt="Apex Pro on the Power Dock from above" loading="lazy">
+      <img src="assets/img/tech3.webp" width="960" height="959" alt="Apex Pro and Apex chamber size comparison" loading="lazy">
+    </div>
+  </section>
+
+  <!-- 07 App enabled control -->
+  <section class="split" aria-label="App enabled control">
+    <img src="assets/img/app.webp" width="960" height="960" alt="Phone with the Apex Pro app set to 530°" loading="lazy">
+    <div class="copy-half">
+      <h2 class="h2">App enabled control</h2>
+      <p>The App unlocks a new world of capabilities within your Apex Pro, providing an unparalleled level of control.</p>
+      <ul class="slash-list"><li>Create and save dozens of custom heat profiles</li><li>Customize temperature, time, and LED color</li><li>Customize Boost Mode</li></ul>
+    </div>
+  </section>
+
+  <!-- 08 The light of the party -->
+  <section class="split light" aria-label="The light of the party">
+    <div class="light__copy">
+      <h2 class="h2">The light of the party</h2>
+      <p>The Apex Pro app allows you to customize the LED lights on your device with 4 unique light patterns:</p>
+      <div class="patterns" role="group" aria-label="Light pattern">
+        <button class="pattern" aria-pressed="true" data-mode="pulse"><span class="pattern__tile"><svg><use href="#i-pulse"/></svg></span>Pulse</button>
+        <button class="pattern" aria-pressed="false" data-mode="wave"><span class="pattern__tile"><svg><use href="#i-wave"/></svg></span>Wave</button>
+        <button class="pattern" aria-pressed="false" data-mode="disco"><span class="pattern__tile"><svg><use href="#i-disco"/></svg></span>Disco</button>
+        <button class="pattern" aria-pressed="false" data-mode="stealth"><span class="pattern__tile"><svg><use href="#i-stealth"/></svg></span>Stealth</button>
+      </div>
+    </div>
+    <div class="light__media" data-mode="pulse"><img src="assets/img/light.webp" width="960" height="960" alt="Three Apex Pro devices with rainbow LED" loading="lazy"></div>
+  </section>
+
+  <!-- 09 Live stat display -->
+  <section class="stats corners" aria-label="Live stat display">
+    <i class="c-bl"></i><i class="c-br"></i>
+    <h2 class="h2">Live stat display:</h2>
+    <div class="stats__table">
+      <div class="stats__cell"><span>1.</span><span>Active Heat Setting</span></div>
+      <div class="stats__cell"><span>2.</span><span>Bowl Temperature</span></div>
+      <div class="stats__cell"><span>3.</span><span>Daily Dabs</span></div>
+      <div class="stats__cell"><span>4.</span><span>Total Dabs</span></div>
+    </div>
+  </section>
+
+  <!-- 10 Power dock -->
+  <section class="dock" id="dock" aria-label="Power Dock">
+    <picture>
+      <source media="(max-width: 767px)" srcset="assets/img/powerdock-sm.webp">
+      <img src="assets/img/powerdock.webp" width="1920" height="1165" alt="Apex Pro standing on the Power Dock" loading="lazy">
+    </picture>
+    <div class="dock__copy">
+      <h2 class="h2">The Apex Pro Power Dock</h2>
+      <p>The Power Dock is a wireless charger that provides a secure home-base for your Apex Pro. It also acts a portable power bank that can charge your Apex or any other USB electronic devices on-the-go.</p>
+      <p>It also features Ready Mode when paired with the app.</p>
+      <a class="btn btn--outline" href="#specs">Learn more</a>
+    </div>
+  </section>
+
+  <!-- 11 Pro results -->
+  <section class="steps" aria-label="Pro results, easy process">
+    <div class="section-head"><span class="section-label">Pro results, easy process</span><p>It has four built-in temperature settings that you can customize further with the app to the temperatures of your choice.</p></div>
+    <div class="steps__grid" data-steps>
+      <article class="step"><img src="assets/img/step1.webp" width="590" height="800" alt="Loading concentrate into the chamber" loading="lazy"><h3>1. Load it</h3></article>
+      <article class="step"><img src="assets/img/step2.webp" width="590" height="800" alt="Double-clicking the Norde button" loading="lazy"><h3>2. Double click</h3></article>
+      <article class="step"><img src="assets/img/step3.webp" width="590" height="800" alt="Taking a hit after the buzz" loading="lazy"><h3>3. Hit after buzz</h3></article>
+    </div>
+    <div class="steps__progress" aria-hidden="true"><span class="steps__bars"><i class="is-active"></i><i></i><i></i></span><span data-steps-count>01 / 03</span></div>
+  </section>
+
+  <!-- 12 What's in the box -->
+  <section class="box" aria-label="What's in the box">
+    <div class="box__head"><h2 class="h2">What’s in the box</h2></div>
+    <picture>
+      <source media="(max-width: 767px)" srcset="assets/img/box-sm.webp">
+      <img src="assets/img/box.webp" width="1920" height="1080" alt="Apex Pro, travel case, charger, cable, tools and swabs laid out" loading="lazy">
+    </picture>
+  </section>
+
+  <section class="interlude" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 767px)" srcset="assets/img/interlude-sm.webp">
+      <img src="assets/img/interlude.webp" width="1920" height="960" alt="" loading="lazy">
+    </picture>
+  </section>
+
+  <!-- 13 Full specs / capabilities -->
+  <section class="split specs" id="specs" aria-label="Full specs">
+    <div class="specs__copy">
+      <h2>Full specs</h2>
+      <div class="specs__cols">
+        <ul><li>Bluetooth App Connectivity</li><li>Wireless Qi Charging</li><li>USB-C Connection</li><li>Real-Time Temp. Control</li><li>Large sealed ceramic chamber</li><li>Customizable LED Lights</li><li>Double Water Capacity</li></ul>
+        <ul><li>Auto-Sleep Function</li><li>4 pre-programmed heat settings (more available through the app)</li><li>2-hour fast charge time</li><li>30-session average battery life</li><li>30-second heatup time</li><li>Carrying Case Included</li></ul>
+      </div>
+    </div>
+    <img src="assets/img/specs.webp" width="960" height="781" alt="Phone with the app next to Apex Pro" loading="lazy">
+  </section>
+  <section class="split caps" aria-label="Device capabilities">
+    <img src="assets/img/capabilities.webp" width="960" height="785" alt="Charging a phone from the Power Dock" loading="lazy">
+    <div class="caps__copy">
+      <h2>Device capabilities</h2>
+      <div class="bars" data-bars>
+        <div class="bar" data-v="10">Flavor</div>
+        <div class="bar" data-v="10">Dose Size</div>
+        <div class="bar" data-v="9">Battery Life</div>
+        <div class="bar" data-v="10">Vapor</div>
+        <div class="bar" data-v="9">On-the-go</div>
+        <div class="bar" data-v="10">User Control</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__line">
+    <a class="logo" href="index.html"><svg><use href="#i-mark"/></svg><span>NORDE</span></a>
+    <div class="footer-grid">
+      <nav class="footer-links fl-1"><a href="#">About</a><a href="#">Awards</a><a href="contact.html">Contact Us</a><a href="#">News</a><a href="contact.html#wholesale">Wholesale</a><a href="#">Military Discount</a></nav>
+      <nav class="footer-links fl-2"><a href="contact.html#where-to-buy">Store Locator</a><a href="#">Gift Cards</a><a href="#">Returns</a><a href="#">Careers</a><a href="#">Privacy Policy</a><a href="#">Patents</a></nav>
+      <nav class="footer-links fl-3"><a href="#">Facebook</a><a href="#">Twitter</a><a href="#">Instagram</a><a href="#">Linkedin</a></nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="copy">©2020 All Rights Reserved. Norde®<br>is a registered trademark.</p>
+      <div class="legal"><a href="#">Terms &amp; Conditions</a><a href="contact.html#warranty">Warranty Policy</a></div>
+      <div class="subscribe"><h3>Stay up to date</h3><form data-subscribe><input type="email" placeholder="Enter your email" aria-label="Email" required><button aria-label="Subscribe"><svg><use href="#i-arrow"/></svg></button></form></div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
